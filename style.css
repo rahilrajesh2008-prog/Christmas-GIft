@@ -1,0 +1,245 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(#00111a, #003344);
+  overflow: hidden;
+  color: white;
+}
+
+.content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 90%;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  text-shadow: 0 0 20px red;
+}
+
+p {
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  margin-top: 10px;
+}
+
+.lights {
+  position: absolute;
+  top: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.lights span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  animation: glow 1.5s infinite alternate;
+}
+
+.lights span:nth-child(odd) { background: red; }
+.lights span:nth-child(even) { background: yellow; }
+
+@keyframes glow {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.section {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease;
+}
+
+.section.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  pointer-events: none;
+  animation-name: fall, sway;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes sway {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+  100% { transform: translateX(0); }
+}
+
+.santa {
+  font-size: 90px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+button {
+  padding: 12px 30px;
+  border-radius: 40px;
+  border: none;
+  background: #ff6f91;
+  color: white;
+  font-size: 1rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px,1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  height: 150px;
+  background: linear-gradient(135deg, #ffb6c1, #ffcdd7);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.9s ease, box-shadow 0.6s ease;
+  box-shadow: 0 0 15px rgba(255,182,193,0.6);
+}
+
+.card:hover {
+  box-shadow: 0 0 30px rgba(255,182,193,1);
+}
+
+.card::before {
+  content: "❤";
+  font-size: 40px;
+  backface-visibility: hidden;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+  background: white;
+  color: #333;
+}
+
+.card.flipped::before {
+  content: attr(data-text);
+  font-size: 14px;
+  padding: 12px;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.final-content img {
+  width: 90%;
+  max-width: 400px;
+  border-radius: 20px;
+}
+
+/* QUESTION */
+.question-img {
+  width: 220px;
+  border-radius: 20px;
+  margin: 20px 0;
+}
+
+.btn-row {
+  display: flex;
+  gap: 20px;
+}
+
+/* CARDS FIX */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  width: 120px;
+  height: 160px;
+  background: linear-gradient(135deg, #ff5fa2, #ffb3c6);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.card.show {
+  opacity: 1;
+}
+
+.card::before,
+.card::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  border-radius: 20px;
+}
+
+.card::before {
+  content: "❤";
+  font-size: 40px;
+  color: white;
+}
+
+.card::after {
+  content: attr(data-text);
+  background: white;
+  color: #333;
+  padding: 14px;
+  transform: rotateY(180deg);
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}

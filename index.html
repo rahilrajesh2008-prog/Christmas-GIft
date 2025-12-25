@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>A Christmas Gift</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<canvas id="snowCanvas"></canvas>
+
+<div class="lights">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<canvas id="snowCanvas"></canvas>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<!-- LANDING -->
+<section id="landing" class="section active">
+  <div class="santa">🎅</div>
+  <h1>Here's something for you</h1>
+  <p>Something small, but straight from my heart<3</p>
+  <button onclick="goTo('question')">Open it</button>
+</section>
+
+<!-- QUESTION -->
+<section id="question" class="section">
+  <h1>DO YOU LOVE ME? 💖</h1>
+  <img src="question.jpg" class="question-img">
+  <div class="btn-row">
+    <button onclick="goTo('cards')">YES 💕</button>
+    <button onclick="goTo('angry')">NO 😒</button>
+  </div>
+</section>
+
+<!-- ANGRY -->
+<section id="angry" class="section">
+  <h1>HOW DARE YOU 😤</h1>
+
+  <img src="try-again.jpg" class="angry-img" alt="Try again">
+
+  <p>That answer is not acceptable.</p>
+
+  <button onclick="goTo('question')">Try Again 💕</button>
+</section>
+
+<!-- CARDS -->
+<section id="cards" class="section">
+  <h1>Tap each heart on 'When all I....'💗</h1>
+  <div class="card-grid">
+    <div class="card" data-text="When all I dream of is your eyes"></div>
+    <div class="card" data-text="All I long for is your touch"></div>
+    <div class="card" data-text="And darling, something tells me that's enough"></div>
+    <div class="card" data-text="You can say that I'm a fool"></div>
+    <div class="card" data-text="And I don't know very much"></div>
+    <div class="card" data-text="But I think they call this love"></div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="section">
+  <div class="final-content">
+    <img src="image.jpg">
+    <p class="love-text">
+      I love you soooooooooooooooooooooo much, that the only thing I ask santa this year is youuuu, cuz you are the cutesttttttt gifttt i could ever receive!!!
+      <br><br>Merry Christmas Anjuuuuu!!<3 ❤️
+    </p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

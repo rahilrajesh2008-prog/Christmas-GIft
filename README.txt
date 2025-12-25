@@ -1,0 +1,1 @@
+Add image.jpg (your photo) and music.mp3 (soft romantic Christmas music) to this folder.
